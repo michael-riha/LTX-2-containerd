@@ -1,0 +1,51 @@
+services:
+  dgx:
+    image: nvcr.io/nvidia/driver:580.126.16-ubuntu24.04
+    command: nvidia-smi
+    # entrypoint: tail -f /dev/null
+    # https://docs.docker.com/compose/how-tos/gpu-support/
+    # https://docs.nvidia.com/datacenter/cloud-native/container-toolkit/latest/docker-specialized.html
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [compute, utility]
+  ltx:
+    build: .
+    ports:
+      - 8000:8000
+      - 5678:5678 # Debugger port
+    volumes:
+      - ./models:/workspace/LTX-2/models
+      - ./output:/workspace/LTX-2/output
+      - ./prompts:/workspace/LTX-2/prompts
+      - ./LTX-2/packages:/workspace/LTX-2/packages
+    # entrypoint: tail -f /dev/null
+    command: tail -f /dev/null
+    # entrypoint: 
+    #   - python3
+    #   - -c
+    #   - |
+    #     import torch
+    #     print('CUDA available:', torch.cuda.is_available())
+    #     # Should show sm_120, not sm_121 (this is OK!) sm_121	Your GB10 GPU's actual architecture sm_120 binaries run natively on sm_121 hardware
+    #     print(torch.cuda.get_arch_list())
+    #     # ['sm_80', 'sm_86', 'sm_90', 'sm_100', 'sm_110', 'sm_120', 'compute_120'] - sm_121 is SASS binary compatible with sm_120
+    #     print('PyTorch version:', torch.__version__) 
+    #     print('GPU count:', torch.cuda.device_count())
+    #     print('GPU name:', torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'N/A')
+    #     print('CUDA version:', torch.version.cuda)
+    #     print('Compute capability:', torch.cuda.get_device_capability(0) if torch.cuda.is_available() else 'N/A') # # Output: (12, 1)
+    #     import torchaudio
+    #     print(f"Torchaudio version: {torchaudio.__version__}")
+    #     import torchcodec
+    #     print(f"TorchCodec version: {torchcodec.__version__}")
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [compute, utility]
