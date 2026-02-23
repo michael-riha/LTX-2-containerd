@@ -1,0 +1,5 @@
+output/*.mp4
+models/gemma-3-12b-it-qat-q4_0-unquantized/**
+models/ltx-2-models/**
+LTX-2/**
+LTX-2-OPTIMIZED/**

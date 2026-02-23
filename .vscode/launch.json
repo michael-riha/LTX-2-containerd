@@ -1,0 +1,21 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Attach Debugger",
+            "type": "debugpy",
+            "request": "attach",
+            "connect": {
+                "host": "192.168.178.66",
+                "port": 5678
+            },
+            "pathMappings": [
+                {
+                    "localRoot": "${workspaceFolder}/packages",
+                    "remoteRoot": "/workspace/LTX-2/packages"
+                }
+            ],
+                "justMyCode": false
+        }
+    ]
+}
