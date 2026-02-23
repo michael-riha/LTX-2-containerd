@@ -1,5 +1,5 @@
 
-# Docker container to run LTX-2 in a GPU-accelerated isolated environment
+# Docker container <br>to run <br>LTX-2 <br>in a GPU-accelerated <br>isolated environment
 
 I run this on a 
 
